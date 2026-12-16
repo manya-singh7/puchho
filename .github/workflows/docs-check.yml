@@ -1,0 +1,17 @@
+name: Docs check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check links in markdown files
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude "github.com/manya-singh7/puchho" --exclude-path .github "./**/*.md"
+          fail: true
